@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Realiza tu pedido en El Pandita Dulcería — pago seguro por transferencia o WhatsApp." />
+  <title>Pagar | El Pandita Dulcería</title>
+  <link rel="stylesheet" href="Styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="Index.html" class="logo">
+      <div class="logo-img-wrap">
+        <img src="img/logo-pandita.png" alt="Logo El Pandita" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+      </div>
+      <div>
+        <span class="logo-nombre">El Pandita</span>
+        <span class="logo-subtitulo">Dulcería</span>
+      </div>
+    </a>
+    <button class="hamburger" aria-label="Menú" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-principal">
+      <ul>
+        <li><a href="Index.html">Inicio</a></li>
+        <li><a href="Productos.html">Productos</a></li>
+        <li><a href="Servicios.html">Servicios</a></li>
+        <li><a href="Nosotros.html">Nosotros</a></li>
+        <li><a href="Contacto.html">Contacto</a></li>
+        <li><a href="Pagar.html">Pagar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-interno hero-pago">
+  <p class="breadcrumb"><a href="Index.html">Inicio</a> › Pagar</p>
+  <h1>Realiza tu Pedido 🛒</h1>
+  <p>Elige tus dulces favoritos, selecciona cómo pagar y listo. ¡Te contactamos enseguida!</p>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+
+    <div class="progreso-barra" id="progreso-barra">
+      <div class="paso-prog activo" id="prog-1">
+        <div class="paso-circulo">1</div>
+        <div class="paso-label">Tu pedido</div>
+      </div>
+      <div class="linea-prog" id="linea-1"></div>
+      <div class="paso-prog" id="prog-2">
+        <div class="paso-circulo">2</div>
+        <div class="paso-label">Tus datos</div>
+      </div>
+      <div class="linea-prog" id="linea-2"></div>
+      <div class="paso-prog" id="prog-3">
+        <div class="paso-circulo">3</div>
+        <div class="paso-label">¡Listo!</div>
+      </div>
+    </div>
+
+    <div id="paso1">
+      <div class="pago-grid">
+
+        <div class="agregar-card">
+          <h3>🍬 Agrega tus dulces</h3>
+          <p>Selecciona los productos que quieres pedir.</p>
+
+          <div class="mini-filtros">
+            <button class="mini-filtro activo" onclick="filtrarMini('todos', this)">🍭 Todos</button>
+            <button class="mini-filtro" onclick="filtrarMini('paletas', this)">🍭 Paletas</button>
+            <button class="mini-filtro" onclick="filtrarMini('chocolates', this)">🍫 Chocolates</button>
+            <button class="mini-filtro" onclick="filtrarMini('gomitas', this)">🍬 Gomitas</button>
+            <button class="mini-filtro" onclick="filtrarMini('enchilados', this)">🌶️ Enchilados</button>
+            <button class="mini-filtro" onclick="filtrarMini('paquetes', this)">🎁 Paquetes</button>
+          </div>
+
+          <div class="mini-grid" id="mini-grid">
+            <div class="mini-producto" data-cat="paletas">
+              <div class="mini-emoji">🍭</div>
+              <div class="mini-nombre">Paleta de Tamarindo</div>
+              <div class="mini-precio">$15</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Paleta de Tamarindo', 15)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="paletas">
+              <div class="mini-emoji">🥭</div>
+              <div class="mini-nombre">Paleta de Mango</div>
+              <div class="mini-precio">$12</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Paleta de Mango', 12)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="paletas">
+              <div class="mini-emoji">🍓</div>
+              <div class="mini-nombre">Paleta de Fresa</div>
+              <div class="mini-precio">$10</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Paleta de Fresa', 10)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="chocolates">
+              <div class="mini-emoji">🍫</div>
+              <div class="mini-nombre">Chocolate Artesanal</div>
+              <div class="mini-precio">$35</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Chocolate Artesanal', 35)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="chocolates">
+              <div class="mini-emoji">🍬</div>
+              <div class="mini-nombre">Chocolate con Leche</div>
+              <div class="mini-precio">$28</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Chocolate con Leche', 28)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="chocolates">
+              <div class="mini-emoji">🟤</div>
+              <div class="mini-nombre">Trufas Artesanales</div>
+              <div class="mini-precio">$45</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Trufas Artesanales', 45)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="gomitas">
+              <div class="mini-emoji">🍉</div>
+              <div class="mini-nombre">Gomitas de Sandía</div>
+              <div class="mini-precio">$20</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Gomitas de Sandía', 20)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="gomitas">
+              <div class="mini-emoji">🐻</div>
+              <div class="mini-nombre">Ositos de Goma</div>
+              <div class="mini-precio">$18</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Ositos de Goma', 18)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="gomitas">
+              <div class="mini-emoji">🌈</div>
+              <div class="mini-nombre">Serpentinas de Gomita</div>
+              <div class="mini-precio">$12</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Serpentinas de Gomita', 12)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="enchilados">
+              <div class="mini-emoji">🌶️</div>
+              <div class="mini-nombre">Chilitos de Mango</div>
+              <div class="mini-precio">$10</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Chilitos de Mango', 10)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="enchilados">
+              <div class="mini-emoji">🟠</div>
+              <div class="mini-nombre">Pulparindo</div>
+              <div class="mini-precio">$8</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Pulparindo', 8)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="enchilados">
+              <div class="mini-emoji">🔴</div>
+              <div class="mini-nombre">Mazapán Enchilado</div>
+              <div class="mini-precio">$12</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Mazapán Enchilado', 12)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="paquetes">
+              <div class="mini-emoji">🎁</div>
+              <div class="mini-nombre">Paquete Básico</div>
+              <div class="mini-precio">$80</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Paquete Básico', 80)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="paquetes">
+              <div class="mini-emoji">🎀</div>
+              <div class="mini-nombre">Caja Regalo Surtida</div>
+              <div class="mini-precio">$120</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Caja Regalo Surtida', 120)">+ Agregar</button>
+            </div>
+            <div class="mini-producto" data-cat="paquetes">
+              <div class="mini-emoji">⭐</div>
+              <div class="mini-nombre">Paquete Personalizado</div>
+              <div class="mini-precio">Desde $50</div>
+              <button class="mini-agregar" onclick="agregarAlCarrito('Paquete Personalizado', 50)">+ Agregar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="resumen-card" id="resumen-card">
+          <h3>🛒 Tu pedido</h3>
+
+          <div class="resumen-vacio" id="resumen-vacio">
+            <div class="vacio-icono">🍬</div>
+            <p>¡Tu carrito está vacío!</p>
+            <p style="font-size:.82rem; margin-top:.3rem;">Agrega dulces desde el catálogo.</p>
+          </div>
+
+          <ul class="resumen-items" id="resumen-items"></ul>
+
+          <div id="resumen-totales" style="display:none;">
+            <div class="resumen-linea">
+              <span>Subtotal</span>
+              <span id="subtotal-val">$0</span>
+            </div>
+            <div class="resumen-linea">
+              <span>Envío</span>
+              <span style="color:var(--verde); font-weight:700;">A coordinar 📦</span>
+            </div>
+            <div class="resumen-total">
+              <span>Total</span>
+              <span id="total-val">$0</span>
+            </div>
+            <button class="btn btn-rojo btn-pagar" onclick="irPaso2()" style="margin-top:1.25rem;">
+              Continuar 👉
+            </button>
+            <p class="nota-seguro">🔒 Tus datos están seguros con nosotros</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="paso2" style="display:none; max-width:700px; margin:0 auto;">
+
+      <div class="pago-form-card">
+        <h3>📋 Tus datos de contacto</h3>
+        <p>Los usaremos para coordinar tu pedido y envío.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-nombre">Nombre *</label>
+            <input type="text" id="p-nombre" placeholder="Tu nombre" required>
+          </div>
+          <div class="form-group">
+            <label for="p-apellido">Apellido</label>
+            <input type="text" id="p-apellido" placeholder="Tu apellido">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-telefono">WhatsApp / Teléfono *</label>
+            <input type="tel" id="p-telefono" placeholder="81 3712 2570" required>
+          </div>
+          <div class="form-group">
+            <label for="p-email">Correo electrónico</label>
+            <input type="email" id="p-email" placeholder="tu@correo.com">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="p-entrega">¿Cómo quieres recibir tu pedido? *</label>
+          <select id="p-entrega">
+            <option value="">— Selecciona una opción —</option>
+            <option value="Recoger en tienda">🏪 Recoger en tienda (Col. San Juan, Xicoténcatl)</option>
+            <option value="Envío a domicilio">🚚 Envío a domicilio (coordinar con nosotros)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="grupo-direccion" style="display:none;">
+          <label for="p-direccion">Dirección de entrega</label>
+          <input type="text" id="p-direccion" placeholder="Calle, número, colonia, ciudad">
+        </div>
+
+        <div class="form-group">
+          <label for="p-notas">Notas del pedido</label>
+          <textarea id="p-notas" style="min-height:80px;" placeholder="Alergias, sabores favoritos, fecha especial..."></textarea>
+        </div>
+      </div>
+
+      <div class="pago-form-card" style="margin-top:2rem;">
+        <h3>💳 Método de pago</h3>
+        <p>Selecciona cómo quieres pagar tu pedido.</p>
+
+        <div class="metodos-pago">
+          <button class="metodo-btn" onclick="selMetodo('transferencia', this)">
+            <span class="metodo-icono">🏦</span>
+            <span class="metodo-nombre">Transferencia</span>
+            <span class="metodo-desc">SPEI / depósito</span>
+          </button>
+          <button class="metodo-btn" onclick="selMetodo('whatsapp', this)">
+            <span class="metodo-icono">💬</span>
+            <span class="metodo-nombre">WhatsApp</span>
+            <span class="metodo-desc">Coordinamos contigo</span>
+          </button>
+          <button class="metodo-btn" onclick="selMetodo('efectivo', this)">
+            <span class="metodo-icono">💵</span>
+            <span class="metodo-nombre">Efectivo</span>
+            <span class="metodo-desc">Al recoger en tienda</span>
+          </button>
+        </div>
+
+        <div class="info-transferencia" id="info-transferencia">
+          <h4>📋 Datos para transferencia / depósito</h4>
+          <div class="banco-dato">
+            <span class="label">Banco</span>
+            <span class="valor">BBVA / Bancomer</span>
+          </div>
+          <div class="banco-dato">
+            <span class="label">Titular</span>
+            <span class="valor">Asaf Avila</span>
+          </div>
+          <div class="banco-dato">
+            <span class="label">CLABE interbancaria</span>
+            <div style="display:flex;align-items:center;gap:.5rem;">
+              <span class="valor" id="clabe-val">012345678901234567</span>
+              <button class="copiar-btn" onclick="copiar('clabe-val', this)">Copiar</button>
+            </div>
+          </div>
+          <div class="banco-dato">
+            <span class="label">Número de tarjeta</span>
+            <div style="display:flex;align-items:center;gap:.5rem;">
+              <span class="valor" id="tarjeta-val">4152 3131 XXXX XXXX</span>
+              <button class="copiar-btn" onclick="copiar('tarjeta-val', this)">Copiar</button>
+            </div>
+          </div>
+          <p style="font-size:.78rem;color:#555;margin-top:.75rem;">
+            ⚠️ Guarda tu comprobante y envíalo por WhatsApp al <strong>81 3712 2570</strong> para confirmar tu pedido.
+          </p>
+        </div>
+
+        <div class="info-whatsapp" id="info-whatsapp">
+          <p>📱 Te contactaremos directamente por WhatsApp para coordinar el pago y la entrega de tu pedido.</p>
+          <p style="font-size:.82rem; color:#555; margin-bottom:0;">También puedes escribirnos tú primero al <strong>81 3712 2570</strong>.</p>
+        </div>
+
+        <div class="info-efectivo" id="info-efectivo">
+          <p>💵 Paga en efectivo al recoger tu pedido directamente en nuestra tienda:</p>
+          <p><strong>📍 Col. San Juan, 89758 Xicoténcatl, Tamaulipas</strong></p>
+          <p style="font-size:.82rem; color:#7b5800;">🕐 Lunes a Viernes: 9am – 8pm &nbsp;|&nbsp; Sábado: 9am – 6pm</p>
+        </div>
+
+        <div style="display:flex; gap:1rem; margin-top:.5rem; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="irPaso1()" style="flex:1; min-width:120px; padding:.85rem; font-size:.95rem; cursor:pointer;">
+            ← Volver
+          </button>
+          <button class="btn btn-rojo btn-pagar" onclick="confirmarPedido()" style="flex:2; min-width:180px;">
+            Confirmar pedido 🚀
+          </button>
+        </div>
+        <p class="nota-seguro">🔒 Tu información está segura. Solo la usamos para atender tu pedido.</p>
+      </div>
+    </div>
+
+    <div id="paso3" style="display:none; max-width:600px; margin:0 auto;">
+      <div class="pago-form-card">
+        <div class="confirmacion-panel visible">
+          <div class="conf-icono">🎉</div>
+          <div class="conf-titulo">¡Pedido recibido!</div>
+          <div class="conf-texto" id="conf-texto">
+            Hemos recibido tu solicitud. Nos comunicaremos contigo muy pronto por WhatsApp para confirmar los detalles y coordinar la entrega. ¡Gracias por elegir El Pandita! 🐼
+          </div>
+          <div id="resumen-final" style="background:var(--fondo);border-radius:14px;padding:1.25rem;margin-bottom:1.5rem;text-align:left;font-size:.9rem;"></div>
+          <a id="btn-whatsapp-conf" href="#" target="_blank" class="btn btn-verde" style="display:block; margin-bottom:1rem;">
+            💬 Confirmar por WhatsApp
+          </a>
+          <a href="Productos.html" class="btn btn-outline" style="display:block;">
+            Ver más productos
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-banner bg-rojo" id="cta-pago">
+  <h2>¿Tienes dudas sobre tu pedido?</h2>
+  <p>Escríbenos por WhatsApp y te ayudamos con gusto.</p>
+  <a href="https://wa.me/528137122570?text=Hola%20El%20Pandita,%20tengo%20una%20duda%20sobre%20mi%20pedido." target="_blank" class="btn btn-amarillo">
+    💬 Escribir por WhatsApp
+  </a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-logo">El Pandita</div>
+      <p>Tu dulcería de confianza con los sabores más ricos y coloridos.</p>
+      <div class="footer-social">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">💬</a><a href="#">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Páginas</h4>
+      <ul>
+        <li><a href="Index.html">Inicio</a></li>
+        <li><a href="Productos.html">Productos</a></li>
+        <li><a href="Servicios.html">Servicios</a></li>
+        <li><a href="Nosotros.html">Nosotros</a></li>
+        <li><a href="Contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>📍 Col. San Juan, Xicoténcatl, Tamps.</p>
+      <p>📞 81 3712 2570</p>
+      <p>📧 asaflocouavli@gmail.com</p>
+      <p>🕐 Lun–Sáb: 9am – 8pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 El Pandita Dulcería — Todos los derechos reservados 🐼
+  </div>
+</footer>
+
+<script src="Main.js"></script>
+<script>
+  let carrito = [];
+  let metodoSeleccionado = '';
+
+  function agregarAlCarrito(nombre, precio) {
+    const idx = carrito.findIndex(i => i.nombre === nombre);
+    if (idx > -1) {
+      carrito[idx].cantidad++;
+    } else {
+      carrito.push({ nombre, precio, cantidad: 1 });
+    }
+    renderCarrito();
+    event.target.textContent = '✅ Agregado';
+    setTimeout(() => event.target.textContent = '+ Agregar', 900);
+  }
+
+  function cambiarCantidad(nombre, delta) {
+    const idx = carrito.findIndex(i => i.nombre === nombre);
+    if (idx === -1) return;
+    carrito[idx].cantidad += delta;
+    if (carrito[idx].cantidad <= 0) carrito.splice(idx, 1);
+    renderCarrito();
+  }
+
+  function eliminarItem(nombre) {
+    carrito = carrito.filter(i => i.nombre !== nombre);
+    renderCarrito();
+  }
+
+  function renderCarrito() {
+    const vacio   = document.getElementById('resumen-vacio');
+    const lista   = document.getElementById('resumen-items');
+    const totales = document.getElementById('resumen-totales');
+    const badge   = document.querySelector('.carrito-badge');
+
+    const totalItems = carrito.reduce((s, i) => s + i.cantidad, 0);
+    const subtotal   = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
+
+    if (badge) badge.textContent = totalItems;
+
+    if (carrito.length === 0) {
+      vacio.style.display = 'block';
+      lista.innerHTML = '';
+      totales.style.display = 'none';
+      return;
+    }
+
+    vacio.style.display = 'none';
+    totales.style.display = 'block';
+
+    lista.innerHTML = carrito.map(item => `
+      <li class="resumen-item">
+        <div class="item-nombre">${item.nombre}</div>
+        <div class="item-cant">
+          <button onclick="cambiarCantidad('${item.nombre}', -1)">−</button>
+          <span>${item.cantidad}</span>
+          <button onclick="cambiarCantidad('${item.nombre}', 1)">+</button>
+        </div>
+        <div class="item-precio">$${item.precio * item.cantidad}</div>
+        <button class="item-borrar" onclick="eliminarItem('${item.nombre}')" title="Eliminar">🗑</button>
+      </li>
+    `).join('');
+
+    document.getElementById('subtotal-val').textContent = '$' + subtotal;
+    document.getElementById('total-val').textContent    = '$' + subtotal;
+  }
+
+  function filtrarMini(cat, btn) {
+    document.querySelectorAll('.mini-filtro').forEach(b => b.classList.remove('activo'));
+    btn.classList.add('activo');
+    document.querySelectorAll('.mini-producto').forEach(p => {
+      p.style.display = (cat === 'todos' || p.dataset.cat === cat) ? '' : 'none';
+    });
+  }
+
+  function setPaso(n) {
+    for (let i = 1; i <= 3; i++) {
+      const prog = document.getElementById('prog-' + i);
+      prog.classList.remove('activo', 'completo');
+      if (i < n)  prog.classList.add('completo');
+      if (i === n) prog.classList.add('activo');
+    }
+    for (let i = 1; i <= 2; i++) {
+      const linea = document.getElementById('linea-' + i);
+      linea.classList.toggle('completo', i < n);
+    }
+    document.querySelectorAll('.paso-prog.completo .paso-circulo').forEach(c => {
+      if (!c.textContent.includes('✓')) c.textContent = '✓';
+    });
+  }
+
+  function irPaso1() {
+    document.getElementById('paso1').style.display = '';
+    document.getElementById('paso2').style.display = 'none';
+    document.getElementById('paso3').style.display = 'none';
+    document.getElementById('cta-pago').style.display = '';
+    setPaso(1);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function irPaso2() {
+    if (carrito.length === 0) {
+      alert('¡Agrega al menos un producto antes de continuar!');
+      return;
+    }
+    document.getElementById('paso1').style.display = 'none';
+    document.getElementById('paso2').style.display = '';
+    document.getElementById('paso3').style.display = 'none';
+    setPaso(2);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function selMetodo(metodo, btn) {
+    document.querySelectorAll('.metodo-btn').forEach(b => b.classList.remove('activo'));
+    btn.classList.add('activo');
+    metodoSeleccionado = metodo;
+    document.getElementById('info-transferencia').classList.remove('visible');
+    document.getElementById('info-whatsapp').classList.remove('visible');
+    document.getElementById('info-efectivo').classList.remove('visible');
+    document.getElementById('info-' + metodo).classList.add('visible');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const sel = document.getElementById('p-entrega');
+    if (sel) {
+      sel.addEventListener('change', () => {
+        document.getElementById('grupo-direccion').style.display =
+          sel.value === 'Envío a domicilio' ? '' : 'none';
+      });
+    }
+    renderCarrito();
+  });
+
+  function confirmarPedido() {
+    const nombre   = document.getElementById('p-nombre').value.trim();
+    const telefono = document.getElementById('p-telefono').value.trim();
+    const entrega  = document.getElementById('p-entrega').value;
+
+    if (!nombre)   { alert('Por favor ingresa tu nombre.'); return; }
+    if (!telefono) { alert('Por favor ingresa tu WhatsApp o teléfono.'); return; }
+    if (!entrega)  { alert('Por favor selecciona cómo quieres recibir tu pedido.'); return; }
+    if (!metodoSeleccionado) { alert('Por favor selecciona un método de pago.'); return; }
+
+    document.getElementById('paso1').style.display = 'none';
+    document.getElementById('paso2').style.display = 'none';
+    document.getElementById('paso3').style.display = '';
+    document.getElementById('cta-pago').style.display = 'none';
+    setPaso(3);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const subtotal = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
+    const itemsStr = carrito.map(i => `${i.nombre} x${i.cantidad}`).join(', ');
+    document.getElementById('resumen-final').innerHTML = `
+      <strong>👤 Cliente:</strong> ${nombre}<br>
+      <strong>📞 Contacto:</strong> ${telefono}<br>
+      <strong>📦 Entrega:</strong> ${entrega}<br>
+      <strong>💳 Pago:</strong> ${metodoSeleccionado}<br>
+      <strong>🍬 Productos:</strong> ${itemsStr}<br>
+      <strong>💰 Total:</strong> $${subtotal} MXN
+    `;
+
+    const notasTxt = document.getElementById('p-notas').value.trim();
+    const msgWA = encodeURIComponent(
+      `¡Hola El Pandita! 🐼\n\nQuiero hacer un pedido:\n\n` +
+      carrito.map(i => `• ${i.nombre} x${i.cantidad} = $${i.precio * i.cantidad}`).join('\n') +
+      `\n\n*Total: $${subtotal} MXN*\n` +
+      `*Entrega:* ${entrega}\n` +
+      `*Pago:* ${metodoSeleccionado}\n` +
+      (notasTxt ? `*Notas:* ${notasTxt}\n` : '') +
+      `\n¡Gracias! 🍬`
+    );
+    document.getElementById('btn-whatsapp-conf').href =
+      `https://wa.me/528137122570?text=${msgWA}`;
+  }
+
+  function copiar(id, btn) {
+    const txt = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(txt).then(() => {
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => btn.textContent = 'Copiar', 2000);
+    });
+  }
+</script>
+</body>
+</html>

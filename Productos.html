@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Catálogo de dulces de El Pandita — Paletas, chocolates, gomitas, enchilados, paquetes y más." />
+  <title>Productos | El Pandita Dulcería</title>
+  <link rel="stylesheet" href="Styles.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="Index.html" class="logo">
+      <div class="logo-img-wrap">
+        <img src="img/logo-pandita.png" alt="Logo El Pandita" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">
+      </div>
+      <div>
+        <span class="logo-nombre">El Pandita</span>
+        <span class="logo-subtitulo">Dulcería</span>
+      </div>
+    </a>
+    <button class="hamburger" aria-label="Menú" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="nav-principal">
+      <ul>
+        <li><a href="Index.html">Inicio</a></li>
+        <li><a href="Productos.html" class="activo">Productos</a></li>
+        <li><a href="Servicios.html">Servicios</a></li>
+        <li><a href="Nosotros.html">Nosotros</a></li>
+        <li><a href="Contacto.html">Contacto</a></li>
+        <li><a href="Pagar.html">Pagar</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-interno hero-productos">
+  <p class="breadcrumb"><a href="Index.html">Inicio</a> › Productos</p>
+  <h1>Nuestros Dulces 🍬</h1>
+  <p>Explora nuestro catálogo con más de 200 productos: paletas, chocolates, gomitas, enchilados y mucho más.</p>
+</section>
+
+<section class="seccion">
+  <div class="contenedor">
+
+    <div class="filtros">
+      <button class="filtro-btn activo">🍭 Todos</button>
+      <button class="filtro-btn">🍭 Paletas</button>
+      <button class="filtro-btn">🍫 Chocolates</button>
+      <button class="filtro-btn">🍬 Gomitas</button>
+      <button class="filtro-btn">🌶️ Enchilados</button>
+      <button class="filtro-btn">🎁 Paquetes</button>
+      <button class="filtro-btn">🍡 Tradicionales</button>
+    </div>
+
+    <div class="cat-titulo"><span>🍭</span> Paletas</div>
+    <div class="grid-tarjetas" style="margin-bottom:3rem;">
+
+      <div class="tarjeta" data-categoria="paletas">
+        <img src="img/Paleta-tamarindo.jpeg" alt="Paleta de Tamarindo" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <span class="badge badge-rojo">Bestseller</span>
+          <div class="tarjeta-nombre">Paleta de Tamarindo</div>
+          <div class="tarjeta-desc">Sabor intenso con cubierta de chile y sal. La favorita de todos.</div>
+          <div class="tarjeta-pie"><span class="precio">$15</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="paletas">
+        <img src="img/Paleta-mango.jpeg" alt="Paleta de Mango" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Paleta de Mango</div>
+          <div class="tarjeta-desc">Dulce y refrescante, con toque de chile. ¡No te la puedes perder!</div>
+          <div class="tarjeta-pie"><span class="precio">$12</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="paletas">
+        <img src="img/Paleta-fresa.jpeg" alt="Paleta de Fresa" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Paleta de Fresa</div>
+          <div class="tarjeta-desc">Sabor natural de fresa, suave y dulce. Ideal para niños.</div>
+          <div class="tarjeta-pie"><span class="precio">$10</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cat-titulo"><span>🍫</span> Chocolates</div>
+    <div class="grid-tarjetas" style="margin-bottom:3rem;">
+
+      <div class="tarjeta" data-categoria="chocolates">
+        <img src="img/Chocolate-artesanal.jpeg" alt="Chocolate Artesanal" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <span class="badge badge-amarillo">Especial</span>
+          <div class="tarjeta-nombre">Chocolate Artesanal</div>
+          <div class="tarjeta-desc">Elaborado con cacao seleccionado. Sabor intenso y cremoso.</div>
+          <div class="tarjeta-pie"><span class="precio">$35</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="chocolates">
+        <img src="img/Chocolate-leche.jpeg" alt="Chocolate con Leche" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Chocolate con Leche</div>
+          <div class="tarjeta-desc">Suave, cremoso y dulce. El clásico que nunca falla.</div>
+          <div class="tarjeta-pie"><span class="precio">$28</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="chocolates">
+        <img src="img/Trufas.jpeg" alt="Trufas Artesanales" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Trufas Artesanales</div>
+          <div class="tarjeta-desc">Hechas a mano, rellenas de ganache y cubiertas en cacao.</div>
+          <div class="tarjeta-pie"><span class="precio">$45</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cat-titulo"><span>🍬</span> Gomitas y Dulces Blandos</div>
+    <div class="grid-tarjetas" style="margin-bottom:3rem;">
+
+      <div class="tarjeta" data-categoria="gomitas">
+        <img src="img/Gominolas-Sandia.jpeg" alt="Gomitas de Sandía" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <span class="badge badge-verde">Favorito</span>
+          <div class="tarjeta-nombre">Gomitas de Sandía</div>
+          <div class="tarjeta-desc">Suaves y jugosas, sabor frutal inigualable. ¡Para toda la familia!</div>
+          <div class="tarjeta-pie"><span class="precio">$20</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="gomitas">
+        <img src="img/Panditas.jpeg" alt="Ositos de Goma" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Ositos de Goma</div>
+          <div class="tarjeta-desc">Los clásicos de siempre: frutas mixtas en cada osito.</div>
+          <div class="tarjeta-pie"><span class="precio">$18</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="gomitas">
+        <img src="img/Serpentinas.jpeg" alt="Serpentinas de Gomita" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Serpentinas de Gomita</div>
+          <div class="tarjeta-desc">Largas, coloridas y con sabor a tutti fruti.</div>
+          <div class="tarjeta-pie"><span class="precio">$12</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cat-titulo"><span>🌶️</span> Dulces Enchilados</div>
+    <div class="grid-tarjetas" style="margin-bottom:3rem;">
+
+      <div class="tarjeta" data-categoria="enchilados">
+        <img src="img/Mango-enchilado.jpeg" alt="Chilitos de Mango" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <span class="badge badge-rojo">🔥 Picante</span>
+          <div class="tarjeta-nombre">Chilitos de Mango</div>
+          <div class="tarjeta-desc">La combinación perfecta de dulce, agrio y picante.</div>
+          <div class="tarjeta-pie"><span class="precio">$10</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="enchilados">
+        <img src="img/Pulparindo.jpeg" alt="Pulparindo" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Pulparindo</div>
+          <div class="tarjeta-desc">Tamarindo con chile y sal. Un sabor que siempre regresa.</div>
+          <div class="tarjeta-pie"><span class="precio">$8</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="enchilados">
+        <img src="img/Mazapan-enchilado.jpeg" alt="Mazapán Enchilado" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <div class="tarjeta-nombre">Mazapán Enchilado</div>
+          <div class="tarjeta-desc">Mazapán de cacahuate con cubierta de chile. ¡Adictivo!</div>
+          <div class="tarjeta-pie"><span class="precio">$12</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cat-titulo"><span>🎁</span> Paquetes Regalo</div>
+    <div class="grid-tarjetas">
+
+      <div class="tarjeta" data-categoria="paquetes">
+        <img src="img/Paquete-basico.jpeg" alt="Paquete Básico" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <span class="badge badge-amarillo">Paquete</span>
+          <div class="tarjeta-nombre">Paquete Básico</div>
+          <div class="tarjeta-desc">10 dulces surtidos en bolsa decorada. Ideal para detalles.</div>
+          <div class="tarjeta-pie"><span class="precio">$80</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="paquetes">
+        <img src="img/Caja-surtida.jpeg" alt="Caja Regalo Surtida" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <span class="badge badge-verde">🌟 Especial</span>
+          <div class="tarjeta-nombre">Caja Regalo Surtida</div>
+          <div class="tarjeta-desc">25 dulces seleccionados en caja decorada con moño. ¡Un regalo perfecto!</div>
+          <div class="tarjeta-pie"><span class="precio">$120</span><a href="Contacto.html" class="btn btn-outline" style="padding:.4rem 1rem;font-size:.82rem;">Pedir</a></div>
+        </div>
+      </div>
+
+      <div class="tarjeta" data-categoria="paquetes">
+        <img src="img/Caja-personalizada.jpeg" alt="Paquete Personalizado" style="width:100%;height:210px;object-fit:cover;border-radius:var(--radio) var(--radio) 0 0;">
+        <div class="tarjeta-info">
+          <span class="badge badge-rojo">Personalizado</span>
+          <div class="tarjeta-nombre">Paquete Personalizado</div>
+          <div class="tarjeta-desc">¡Tú eliges! Arma tu paquete con los dulces que más te gusten.</div>
+          <div class="tarjeta-pie"><span class="precio">Desde $50</span><a href="Contacto.html" class="btn btn-rojo" style="padding:.4rem 1rem;font-size:.82rem;">Consultar</a></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="cta-banner bg-verde">
+  <h2>¿No encontraste lo que buscas?</h2>
+  <p>Escríbenos y con gusto te ayudamos a encontrar tu dulce favorito o hacemos pedidos especiales.</p>
+  <a href="Contacto.html" class="btn btn-amarillo">Contáctanos 💬</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <div class="footer-logo">El Pandita</div>
+      <p>Tu dulcería de confianza con los sabores más ricos y coloridos.</p>
+      <div class="footer-social">
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+        <a href="#">💬</a>
+        <a href="#">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Páginas</h4>
+      <ul>
+        <li><a href="Index.html">Inicio</a></li>
+        <li><a href="Productos.html">Productos</a></li>
+        <li><a href="Servicios.html">Servicios</a></li>
+        <li><a href="Nosotros.html">Nosotros</a></li>
+        <li><a href="Contacto.html">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <p>📍 Col. San Juan, Xicoténcatl, Tamps.</p>
+      <p>📞 81 3712 2570</p>
+      <p>📧 asaflocouavli@gmail.com</p>
+      <p>🕐 Lun–Sáb: 9am – 8pm</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 El Pandita Dulcería — Todos los derechos reservados 🐼
+  </div>
+</footer>
+
+<script src="Main.js"></script>
+</body>
+</html>
